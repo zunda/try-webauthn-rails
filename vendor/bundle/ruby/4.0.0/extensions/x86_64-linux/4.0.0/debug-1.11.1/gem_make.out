@@ -1,0 +1,22 @@
+current directory: /home/zunda/c/src/local/x/try-webauthn-rails/vendor/bundle/ruby/4.0.0/gems/debug-1.11.1/ext/debug
+/home/zunda/.rbenv/versions/4.0.10/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /home/zunda/c/src/local/x/try-webauthn-rails/vendor/bundle/ruby/4.0.0/gems/debug-1.11.1/ext/debug
+make -j3 DESTDIR\= sitearchdir\=./.gem.20261130-20352-o02s2t sitelibdir\=./.gem.20261130-20352-o02s2t clean
+make: warning: -j3 forced in submake: resetting jobserver mode.
+
+current directory: /home/zunda/c/src/local/x/try-webauthn-rails/vendor/bundle/ruby/4.0.0/gems/debug-1.11.1/ext/debug
+make -j3 DESTDIR\= sitearchdir\=./.gem.20261130-20352-o02s2t sitelibdir\=./.gem.20261130-20352-o02s2t
+make: warning: -j3 forced in submake: resetting jobserver mode.
+compiling iseq_collector.c
+compiling debug.c
+linking shared-object debug/debug.so
+
+current directory: /home/zunda/c/src/local/x/try-webauthn-rails/vendor/bundle/ruby/4.0.0/gems/debug-1.11.1/ext/debug
+make -j3 DESTDIR\= sitearchdir\=./.gem.20261130-20352-o02s2t sitelibdir\=./.gem.20261130-20352-o02s2t install
+make: warning: -j3 forced in submake: resetting jobserver mode.
+/usr/bin/install -c -m 0755 debug.so ./.gem.20261130-20352-o02s2t/debug
+
+current directory: /home/zunda/c/src/local/x/try-webauthn-rails/vendor/bundle/ruby/4.0.0/gems/debug-1.11.1/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20261130-20352-o02s2t sitelibdir\=./.gem.20261130-20352-o02s2t clean

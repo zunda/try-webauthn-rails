@@ -1,0 +1,21 @@
+current directory: /home/zunda/c/src/local/x/try-webauthn-rails/vendor/bundle/ruby/4.0.0/gems/racc-1.8.1/ext/racc/cparse
+/home/zunda/.rbenv/versions/4.0.10/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /home/zunda/c/src/local/x/try-webauthn-rails/vendor/bundle/ruby/4.0.0/gems/racc-1.8.1/ext/racc/cparse
+make -j3 DESTDIR\= sitearchdir\=./.gem.20261130-20352-3wpkqa sitelibdir\=./.gem.20261130-20352-3wpkqa clean
+make: warning: -j3 forced in submake: resetting jobserver mode.
+
+current directory: /home/zunda/c/src/local/x/try-webauthn-rails/vendor/bundle/ruby/4.0.0/gems/racc-1.8.1/ext/racc/cparse
+make -j3 DESTDIR\= sitearchdir\=./.gem.20261130-20352-3wpkqa sitelibdir\=./.gem.20261130-20352-3wpkqa
+make: warning: -j3 forced in submake: resetting jobserver mode.
+compiling cparse.c
+linking shared-object racc/cparse.so
+
+current directory: /home/zunda/c/src/local/x/try-webauthn-rails/vendor/bundle/ruby/4.0.0/gems/racc-1.8.1/ext/racc/cparse
+make -j3 DESTDIR\= sitearchdir\=./.gem.20261130-20352-3wpkqa sitelibdir\=./.gem.20261130-20352-3wpkqa install
+make: warning: -j3 forced in submake: resetting jobserver mode.
+/usr/bin/install -c -m 0755 cparse.so ./.gem.20261130-20352-3wpkqa/racc
+
+current directory: /home/zunda/c/src/local/x/try-webauthn-rails/vendor/bundle/ruby/4.0.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20261130-20352-3wpkqa sitelibdir\=./.gem.20261130-20352-3wpkqa clean
