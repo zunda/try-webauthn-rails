@@ -2,7 +2,7 @@
 ハードウェアセキュリティキーを使うサービスを書いてみようとしています。[ハードウェアセキュリティキーを使うサービスを書いてみる・実装編](https://blog.zunda.ninja/webauthn/fidou2f/fido2/rails/2026/12/01/webauthn-rails.html)で作業を記録しています。
 
 ## License
-Copyright 2026 zunda <https://zunda.ninja>
+Copyright 2026 zunda &lt;https://zunda.ninja&gt;
 
 MIT License
 
