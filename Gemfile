@@ -20,3 +20,5 @@ end
 gem "bcrypt", "~> 3.1"
 
 gem "importmap-rails", "~> 2.2"
+
+gem "stimulus-rails", "~> 1.3"
