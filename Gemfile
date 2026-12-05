@@ -22,3 +22,7 @@ gem "bcrypt", "~> 3.1"
 gem "importmap-rails", "~> 2.2"
 
 gem "stimulus-rails", "~> 1.3"
+
+gem "webauthn-rails", "~> 0.1.2", group: :development
+
+gem "webauthn", "~> 3.5"

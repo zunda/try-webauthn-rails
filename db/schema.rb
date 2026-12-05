@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_014141) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_022047) do
   create_table "sessions", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "ip_address"
@@ -25,8 +25,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_014141) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "webauthn_id"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  create_table "webauthn_credentials", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "external_id"
+    t.string "public_key"
+    t.string "nickname"
+    t.integer "sign_count", limit: 8
+    t.integer "authentication_factor", limit: 1, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["external_id"], name: "index_webauthn_credentials_on_external_id", unique: true
+    t.index ["user_id"], name: "index_webauthn_credentials_on_user_id"
+  end
+
   add_foreign_key "sessions", "users"
+  add_foreign_key "webauthn_credentials", "users"
 end

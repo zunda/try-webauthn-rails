@@ -1,0 +1,102 @@
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+# This workflow will download a prebuilt Ruby version, install dependencies and run tests with Rake
+# For more information see: https://github.com/marketplace/actions/setup-ruby-jruby-and-truffleruby
+
+name: build
+
+on: push
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+
+      - name: Lint code for consistent style
+        run: bundle exec rubocop -f github
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby:
+          - '4.0'
+          - 3.4
+          - 3.3
+          - 3.2
+          - 3.1
+          - '3.0'
+          - 2.7
+          - 2.6
+          - 2.5
+          - 2.4
+        gemfile:
+          - openssl_3_3
+          - openssl_3_2
+          - openssl_3_1
+          - openssl_3_0
+          - openssl_2_2
+          - openssl_2_1
+          - openssl_default
+        exclude:
+          - ruby: '2.4'
+            gemfile: openssl_3_0
+          - ruby: '2.4'
+            gemfile: openssl_3_1
+          - ruby: '2.4'
+            gemfile: openssl_3_2
+          - ruby: '2.4'
+            gemfile: openssl_3_3
+          - ruby: '2.5'
+            gemfile: openssl_3_0
+          - ruby: '2.5'
+            gemfile: openssl_3_1
+          - ruby: '2.5'
+            gemfile: openssl_3_2
+          - ruby: '2.5'
+            gemfile: openssl_3_3
+          - ruby: '2.6'
+            gemfile: openssl_3_2
+          - ruby: '2.6'
+            gemfile: openssl_3_3
+
+    env:
+      BUNDLE_GEMFILE: gemfiles/${{ matrix.gemfile }}.gemfile
+    steps:
+    - uses: actions/checkout@v2
+
+    - run: rm Gemfile.lock
+
+    - name: Install OpenSSL
+      if: matrix.ruby != '2.4'
+      uses: ./.github/actions/install-openssl
+      with:
+        version: "1.1.1w"
+        os: ${{ runner.os }}
+
+    - name: Manually set up Ruby
+      if: matrix.ruby != '2.4'
+      uses: ./.github/actions/install-ruby
+      with:
+        version: ${{ matrix.ruby }}
+        os: ${{ runner.os }}
+
+    - name: Set up Ruby
+      if: matrix.ruby == '2.4'
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: ${{ matrix.ruby }}
+        bundler-cache: true
+
+    - run: bundle exec rspec
