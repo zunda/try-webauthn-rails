@@ -1,2 +1,16 @@
-<h1>Home#index</h1>
-<p>Find me in app/views/home/index.html.erb</p>
+<h1>Try WebAuthn Rails</h1>
+<% if authenticated? %>
+<ul>
+<li><%= link_to "Add a second factor credential", new_second_factor_webauthn_credential_path %>
+<li><%= link_to "Add a passkey", new_passkey_path %>
+</ul>
+<% else %>
+<p>Add a user to this application through rails console:</p>
+<pre>
+$ bundle exec rails console
+> User.create! \
+    email_address: "test@localhost", \
+    password: "password", \
+    password_confirmation: "password"
+</pre>
+<% end %>
