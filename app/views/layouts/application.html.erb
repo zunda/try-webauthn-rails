@@ -26,7 +26,7 @@
   <body>
     <nav>
       <%= button_to "Home", root_path, method: :get unless current_page?(root_path) %>
-      <%= button_to "Log in", new_session_path, method: :get unless authenticated? or current_page?(new_session_path) %>
+      <%= button_to "Log in", new_session_path, method: :get unless authenticated? or current_page?(new_session_path) or current_page?(new_second_factor_authentication_path) %>
       <%= button_to "Log out", session_path, method: :delete if authenticated? %>
     </nav>
     <%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
