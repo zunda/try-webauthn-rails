@@ -1,8 +1,20 @@
 <h1>Try WebAuthn Rails</h1>
+
 <% if authenticated? %>
+<% @current.keys.each do |section| %>
+<h2><%= section %></h2>
+<table>
+<% @current[section].class.column_names.each do |col| %>
+  <% value = col.include?("digest") ? "*" * 8 : @current[section].send(col) %>
+  <tr><th><%= col %><td><%= value %></tr>
+<% end %>
+</table>
+
+<% end %>
+<h2>Add</h2>
 <ul>
-<li><%= link_to "Add a second factor credential", new_second_factor_webauthn_credential_path %>
-<li><%= link_to "Add a passkey", new_passkey_path %>
+<li><%= link_to "a second factor credential", new_second_factor_webauthn_credential_path %>
+<li><%= link_to "a passkey", new_passkey_path %>
 </ul>
 <% else %>
 <p>Add a user to this application through rails console:</p>
