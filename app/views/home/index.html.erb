@@ -11,6 +11,20 @@
 </table>
 
 <% end %>
+<h2>WebAuthn Credentials</h2>
+<% if @webauthn_credentials.empty? %>
+<p>None</p>
+
+<% else %>
+<%   @webauthn_credentials.each do |cred| %>
+<table>
+<% cred.class.column_names.each do |col| %>
+  <tr><th><%= col %><td><%= cred.send(col) %></tr>
+<% end %>
+</table>
+
+<%   end %>
+<% end %>
 <h2>Add</h2>
 <ul>
 <li><%= link_to "a second factor credential", new_second_factor_webauthn_credential_path %>

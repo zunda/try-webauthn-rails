@@ -3,10 +3,12 @@ class HomeController < ApplicationController
 
   def index
     if authenticated?
+      user = Current.user
       @current = {
-        User: Current.user,
-        Session: Current.session,
+        "User": user,
+        "Session": Current.session,
       }
+      @webauthn_credentials = user.webauthn_credentials
     end
   end
 end
